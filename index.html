@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d3142'/%3E%3Cpath d='M3 10a5 5 0 0 1 10 0v3H3z' fill='%236c8598'/%3E%3Crect x='2' y='10' width='12' height='4' fill='%23ebe5d5'/%3E%3Crect x='7' y='3' width='2' height='2' fill='%23e4ba4f'/%3E%3C/svg%3E"
+    />
+    <title>Masjid Valley</title>
+    <script type="module" crossorigin src="./assets/index-C3xB6IsF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-QlG5KlXz.css">
+    <link rel="stylesheet" href="./fit.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Masjid Valley Game">
+      <div id="game-container" aria-label="Game viewport"></div>
+
+      <!-- Non-blocking HUD overlay -->
+      <div id="hud" hidden>
+        <section class="hud-top-left" aria-label="Calendar and funds">
+          <div class="hud-card">
+            <div class="hud-row hud-date" id="hud-date">Muharram 1, Year 1</div>
+            <div class="hud-row hud-sub">
+              <span id="hud-season">Spring</span>
+              <span aria-hidden="true">·</span>
+              <span id="hud-weather">Clear</span>
+              <span aria-hidden="true">·</span>
+              <span id="hud-clock">05:30</span>
+            </div>
+            <div class="hud-row hud-gold">
+              <span id="hud-zone">Home Farm</span>
+              <span id="hud-dirhams" class="dirhams">150 D</span>
+            </div>
+          </div>
+          <div id="prayer-cue" class="prayer-cue" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="hud-top-right" aria-label="Quick actions">
+          <button type="button" id="btn-menu" class="hud-btn" title="Menu (E)">Menu [E]</button>
+          <button type="button" id="btn-journal" class="hud-btn" title="Journal (F)">Journal [F]</button>
+          <button type="button" id="btn-map" class="hud-btn" title="Map (M)">Map [M]</button>
+          <button type="button" id="btn-audio" class="hud-btn" aria-pressed="true" title="Toggle duff rhythm and prayer chime">Duff: On</button>
+          <button type="button" id="btn-touch-toggle" class="hud-btn" aria-pressed="false" title="Toggle on-screen touch controls">Touch</button>
+        </section>
+
+        <div id="toast-bar" class="toast-bar" aria-live="polite"></div>
+
+        <section class="hud-bottom" aria-label="Toolbar and action prompt">
+          <div id="action-hint" class="action-hint" aria-live="polite"></div>
+          <div id="hotbar" class="hotbar" role="toolbar" aria-label="Inventory hotbar"></div>
+        </section>
+
+        <!-- Touch controls for mobile/tablet play -->
+        <section id="touch-controls" class="touch-controls" aria-label="Touch controls" hidden>
+          <div class="touch-dpad">
+            <button type="button" class="touch-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+            <button type="button" class="touch-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+            <button type="button" class="touch-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
+            <button type="button" class="touch-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" class="touch-btn action-tool" id="touch-tool" aria-label="Use tool">Tool<br /><small>C</small></button>
+            <button type="button" class="touch-btn action-interact" id="touch-interact" aria-label="Interact">Interact<br /><small>X</small></button>
+            <button type="button" class="touch-btn action-menu" id="touch-menu" aria-label="Open menu">Menu<br /><small>E</small></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Native modal dialog for Dialogue, Menu, Journal, Map, Bundle Board, Sleep Confirm -->
+      <dialog id="modal-dialog" class="game-dialog" closedby="any" aria-labelledby="modal-title">
+        <header class="dialog-header">
+          <h1 id="modal-title">Menu</h1>
+          <form method="dialog">
+            <button type="submit" value="close" class="dialog-close" aria-label="Close dialog">✕</button>
+          </form>
+        </header>
+        <div id="modal-body" class="dialog-body"></div>
+        <footer id="modal-footer" class="dialog-footer"></footer>
+      </dialog>
+    </main>
+  </body>
+</html>
